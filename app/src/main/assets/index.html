@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalender Masehi, Hijriyah dan Jawa</title>
+<meta name="claude:search" content="Kalender bulanan online yang menampilkan tanggal Masehi, Hijriyah dan Jawa lengkap dengan pasaran Legi, Pahing, Pon, Wage, Kliwon. Pengguna bisa berpindah bulan dan tahun, melihat tanggal merah, hari libur nasional dan cuti bersama Indonesia, serta weton, neptu dan jadwal sholat dengan alarm adzan. Mirip kalender dinding Indonesia dengan tanggal merah, diawali poster Pondok Pesantren Salafiyah Darussholah Panti Jember.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16110e);--ink:light-dark(#1d1612,#f3ebe4);--mute:light-dark(#6f6259,#b3a499);
+--line:light-dark(#e9e0d8,#33291f);--soga:light-dark(#7a4a24,#d9a26f);--soga-bg:light-dark(#f6ede4,#2a1f17);
+--red:light-dark(#c8102e,#ff5a6e);--red-bg:light-dark(#fde8eb,#3a1419);--cuti:light-dark(#b25e00,#ffb357);--cuti-bg:light-dark(#fff2df,#35260f);
+--hij:light-dark(#0b6b45,#5fd39c);--jw:light-dark(#7a4a24,#e0ad7c);--today:light-dark(#1d1612,#f3ebe4);--today-ink:light-dark(#fff,#16110e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+header{background:var(--red);color:#fff}
+.poster{background:#0d3b2a;padding:0}.poster img{display:block;width:100%;max-width:720px;height:auto;margin:0 auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding:22px 0 18px}
+.top h1{margin:0;font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:800}
+.top h1 small{display:block;font-size:16px;font-weight:600;opacity:.9;margin-top:6px;line-height:1.4}
+.today{font-size:15px;line-height:1.45;max-width:440px}
+.today b{font-size:22px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0}
+.bar button,.bar select,.bar input{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 14px;cursor:pointer}
+.bar input{width:96px;cursor:text;font-size:16px}
+.bar .nav{font-weight:800;font-size:20px;width:44px;padding:0}
+.bar .grow{flex:1}
+:focus-visible{outline:3px solid var(--soga);outline-offset:2px}
+.bar label{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center}
+main .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding-bottom:40px}
+@media(max-width:960px){main .layout{grid-template-columns:minmax(0,1fr)}}
+.mhead{margin:4px 0 12px}
+.mhead b{display:block;font-size:clamp(32px,5vw,48px);line-height:1.05}
+.mhead span{display:inline-block;font-size:15px;font-weight:600;margin-right:16px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.grid .dn{padding:8px 6px;font-weight:800;font-size:14px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soga-bg)}
+.grid .dn.sun{color:var(--red)}
+.cell{position:relative;min-height:104px;padding:6px 7px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px;border-radius:0}
+.cell:hover{background:var(--soga-bg)}
+.cell.out{opacity:.35}
+.cell .r{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.cell .g{font-size:30px;font-weight:800;line-height:1.05}
+.cell .h,.cell .j{font-size:14px;font-weight:600}
+.cell .h{color:var(--hij);font-family:"Noto Naskh Arabic",serif;font-size:19px;font-weight:700;line-height:1;direction:rtl}.cell .j{color:var(--jw)}
+.cell .r small{font-size:13px}
+.cell .p{font-size:14px;font-weight:600;color:var(--jw)}
+.cell .t{font-size:13px;line-height:1.25;margin-top:auto;color:var(--red);font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cell.merah .g{color:var(--red)}
+.cell.libur{background:var(--red-bg)}
+.cell.cuti{background:var(--cuti-bg)}.cell.cuti .t{color:var(--cuti)}.cell.cuti .g{color:var(--cuti)}
+.cell.now{box-shadow:inset 0 0 0 3px var(--today)}
+.cell.sel{box-shadow:inset 0 0 0 3px var(--soga)}
+@media(max-width:600px){.cell{min-height:92px;padding:4px}.cell{min-height:70px;align-items:center;justify-content:center}.cell .r:first-child{display:block;width:100%;text-align:center}.cell .g{font-size:22px}.cell .h{position:absolute;top:3px;right:4px;font-size:14px}.cell .j{display:none}.cell .r small{display:none}.cell .p{font-size:11px}.cell .t{display:none}.cell .p{font-size:13px}.grid .dn{font-size:13px;padding:6px 2px}}
+.sh{border:2px solid var(--hij);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.sh .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.sh h3{margin:0;font-size:18px}.sh .nx{font-weight:700;color:var(--hij)}
+.times{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:10px}
+@media(max-width:700px){.times{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.times div{background:var(--soga-bg);border-radius:10px;padding:6px 4px;text-align:center}
+.times small{display:block;font-size:13px;color:var(--mute)}.times b{font-size:19px}
+.times .on{background:var(--hij);color:#fff}.times .on small{color:#fff}
+.sh details{margin-top:10px;font-size:15px}.sh summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.set{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.set button,.set select,.set input{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;font-size:16px}
+.set input[type=number]{width:110px}.set button{cursor:pointer;font-weight:600}
+#alon.act{background:var(--hij);color:#fff;border-color:var(--hij)}
+.ring{position:fixed;left:12px;right:12px;bottom:12px;z-index:9;background:var(--hij);color:#fff;border-radius:16px;padding:16px;display:none;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 8px 30px #0005;max-width:620px;margin:0 auto}
+.ring.show{display:flex}.ring b{font-size:22px}.ring button{min-height:48px;padding:0 20px;border-radius:12px;border:0;background:#fff;color:#0b6b45;font-weight:800;font-size:17px;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+aside section{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+aside h3{margin:0 0 8px;font-size:18px}
+.detail .big{font-size:24px;font-weight:800;line-height:1.15;margin-bottom:8px}
+.detail .three span{display:block;font-size:15px;font-weight:600;line-height:1.4}.detail .three span:first-child{font-size:24px;font-weight:800}.detail .three{margin-bottom:10px}
+.detail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}
+.detail dt{color:var(--mute)}.detail dd{margin:0;font-weight:600}
+.hl{list-style:none;margin:0;padding:0;font-size:15px}
+.hl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.hl li:last-child{border:0}
+.hl .d{font-weight:800;color:var(--red)}.hl .c .d{color:var(--cuti)}
+.hl small{color:var(--mute);display:block}
+.note{font-size:13px;color:var(--mute);line-height:1.5}
+.note p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="poster"><img src="poster.jpg" alt="Poster Pondok Pesantren Salafiyah Darussholah, Panti Jember" width="720" height="1278"></div>
+<header><div class="wrap top">
+  <h1>Kalender Masehi, Hijriyah &amp; Jawa<small>Lengkap dengan pasaran, weton, jadwal sholat, alarm adzan, tanggal merah dan cuti bersama. Dihitung otomatis untuk tahun berapa pun.</small></h1>
+  <div class="today" id="today"></div>
+</div></header>
+<main class="wrap">
+  <div class="bar">
+    <button class="nav" id="prev" aria-label="Bulan sebelumnya">‹</button>
+    <select id="mon" aria-label="Bulan"></select>
+    <input id="yr" type="number" inputmode="numeric" min="1900" max="2100" aria-label="Tahun">
+    <button class="nav" id="next" aria-label="Bulan berikutnya">›</button>
+    <button id="tod">Hari ini</button>
+    <span class="grow"></span>
+    <label for="adj">Koreksi Hijriyah
+      <select id="adj"><option value="-1">−1 hari</option><option value="0" selected>0</option><option value="1">+1 hari</option></select>
+    </label>
+  </div>
+  <div class="layout">
+    <div>
+      <section class="sh" id="sholat">
+        <div class="hd"><h3 id="shTitle">Jadwal sholat</h3><span class="nx" id="shNext"></span></div>
+        <div class="times" id="shTimes"></div>
+        <details><summary>Lokasi dan alarm adzan</summary>
+          <div class="set"><label for="loc">Lokasi</label><select id="loc"></select></div>
+          <div class="set" id="custom" hidden>
+            <input id="lat" type="number" step="0.0001" aria-label="Lintang" placeholder="Lintang">
+            <input id="lon" type="number" step="0.0001" aria-label="Bujur" placeholder="Bujur">
+            <select id="tz" aria-label="Zona waktu"><option value="7">WIB</option><option value="8">WITA</option><option value="9">WIT</option></select>
+            <button id="saveLoc">Simpan</button></div>
+          <div class="set"><button id="alon">Aktifkan alarm adzan</button><button id="test">Tes suara</button></div>
+          <div class="set"><label for="afile">Suara adzan (MP3 dari HP)</label><input id="afile" type="file" accept="audio/*"></div>
+          <p class="note" id="astat"></p>
+          <p class="note">Waktu dihitung dengan kriteria Kemenag: Subuh −20°, Isya −18°, Ashar bayangan 1×, ihtiyat 2 menit (Dzuhur 3 menit), Imsak 10 menit sebelum Subuh. Alarm hanya berbunyi selama halaman ini terbuka dan layar HP menyala.</p>
+        </details>
+      </section>
+      <h2 class="mhead" id="title"></h2>
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <span style="--c:var(--red)">Minggu &amp; libur nasional</span>
+        <span style="--c:var(--cuti)">Cuti bersama</span>
+        <span style="--c:var(--ink)">Masehi (kiri atas)</span>
+        <span style="--c:var(--hij)">Hijriyah, angka Arab (kanan atas)</span>
+        <span style="--c:var(--jw)">Jawa dan pasaran (bawah)</span>
+      </div>
+    </div>
+    <aside>
+      <section class="detail" id="detail"></section>
+      <section><h3 id="htitle">Hari libur</h3><ul class="hl" id="hlist"></ul><p class="note" id="hnote"></p></section>
+      <section class="note">
+        <p><b>Masehi</b> dan <b>pasaran</b> (Legi, Pahing, Pon, Wage, Kliwon) dihitung pasti. Acuan: 17 Agustus 1945 = Jumat Legi.</p>
+        <p><b>Hijriyah</b> memakai kalender Umm al-Qura. Penetapan Kemenag bisa beda 1 hari; pakai “Koreksi Hijriyah” bila perlu.</p>
+        <p><b>Kalender Jawa</b> (Sultan Agung) dihitung dengan aturan windu kurup Asapon. Contoh: 1 Sura 1960 Be = Rabu Kliwon, 17 Juni 2026.</p>
+        <p><b>Libur 2026 dan 2027</b> mengikuti SKB 3 Menteri resmi. Tahun lain dihitung otomatis; libur Islam, Nyepi, Waisak dan Imlek berupa perkiraan sampai SKB tahun itu terbit.</p>
+      </section>
+    </aside>
+  </div>
+</main>
+<div class="ring" id="ring" role="alert"><span>Waktunya sholat<br><b id="ringName"></b></span><button id="stop">Matikan</button></div>
+<audio id="adzan" preload="auto"></audio>
+<script>
+{
+/* ===== inti perhitungan ===== */
+const BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const PASARAN=["Legi","Pahing","Pon","Wage","Kliwon"];
+const NEP_H=[5,4,3,7,8,6,9],NEP_P=[5,9,7,4,8];
+const HBULAN=["Muharram","Safar","Rabiul Awal","Rabiul Akhir","Jumadil Awal","Jumadil Akhir","Rajab","Syakban","Ramadan","Syawal","Zulkaidah","Zulhijah"];
+const JBULAN=["Sura","Sapar","Mulud","Bakda Mulud","Jumadilawal","Jumadilakir","Rejeb","Ruwah","Pasa","Sawal","Dulkangidah","Besar"];
+const ABULAN=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+const ar=n=>String(n).replace(/\d/g,c=>"٠١٢٣٤٥٦٧٨٩"[c]);
+const WINDU=["Alip","Ehe","Jimawal","Je","Dal","Be","Wawu","Jimakir"];
+
+const dn=(y,m,d)=>Math.floor(Date.UTC(y,m,d)/864e5);      // nomor hari (m 0-11)
+const fromDn=n=>{const t=new Date(n*864e5);return{y:t.getUTCFullYear(),m:t.getUTCMonth(),d:t.getUTCDate(),w:t.getUTCDay()}};
+const REF=dn(1945,7,17); // Jumat Legi
+const pasaran=n=>(((n-REF)%5)+5)%5;
+
+// Hijriyah: Umm al-Qura via Intl, cadangan tabular
+let hfmt=null;
+try{hfmt=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{timeZone:"UTC",day:"numeric",month:"numeric",year:"numeric"});
+  const p=hfmt.formatToParts(new Date(Date.UTC(2026,5,16)));if(+p.find(x=>x.type==="day").value!==1)hfmt=null}catch(e){hfmt=null}
+function hTab(n){const jd=n+2440588;let l=jd-1948440+10632;const c=Math.floor((l-1)/10631);l=l-10631*c+354;
+  const j=Math.floor((10985-l)/5316)*Math.floor(50*l/17719)+Math.floor(l/5670)*Math.floor(43*l/15238);
+  l=l-Math.floor((30-j)/15)*Math.floor(17719*j/50)-Math.floor(j/16)*Math.floor(15238*j/43)+29;
+  const m=Math.floor(24*l/709),d=l-Math.floor(709*m/24),y=30*c+j-30;return{y,m:m-1,d}}
+const hCache=new Map();
+function hijri(n,adj){const k=n-adj;if(hCache.has(k))return hCache.get(k);let r;
+  if(hfmt){try{const p=hfmt.formatToParts(new Date(k*864e5));const g=t=>parseInt(p.find(x=>x.type===t).value,10);r={y:g("year"),m:g("month")-1,d:g("day")}}catch(e){r=hTab(k)}}
+  else r=hTab(k);
+  hCache.set(k,r);return r}
+
+// Kalender Jawa (Sultan Agung), windu 8 tahun, kurup 120 tahun
+const J_BASE=dn(1936,2,24); // 1 Sura Alip 1867, awal kurup Asapon (Selasa Pon)
+const J_LEN=[354,355,354,354,355,354,354,355]; // Ehe, Dal, Jimakir = 355 hari
+const sura1=aj=>{const r=aj-1867,w=Math.floor(r/8),k=((r%8)+8)%8;let d=J_BASE+w*2835;for(let i=0;i<k;i++)d+=J_LEN[i];return d-Math.floor(r/120)};
+function jawa(n){let aj=1867+Math.floor((n-J_BASE)/354.367);while(sura1(aj)>n)aj--;while(sura1(aj+1)<=n)aj++;
+  let off=n-sura1(aj);const yr=((aj-1867)%8+8)%8;const ml=[30,29,30,29,30,29,30,29,30,29,30,J_LEN[yr]===355?30:29];
+  let m=0;while(off>=ml[m]){off-=ml[m];m++}return{y:aj,m,d:off+1,windu:WINDU[yr]}}
+
+// Paskah (Gregorian)
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+  h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return dn(y,mo-1,da)}
+
+// Fase bulan (Meeus, suku utama). phase 0 = bulan baru, 0.5 = purnama. Hasil: hari Unix (pecahan, UTC)
+function moon(k){const T=k/1236.85,R=Math.PI/180;
+  let jde=2451550.09766+29.530588861*k+0.00015437*T*T;
+  const E=1-0.002516*T,M=(2.5534+29.1053567*k)*R,Mp=(201.5643+385.81693528*k+0.0107582*T*T)*R,F=(160.7108+390.67050284*k)*R,O=(124.7746-1.56375588*k)*R;
+  const full=Math.abs(k%1)>0.25;
+  if(!full)jde+=-0.4072*Math.sin(Mp)+0.17241*E*Math.sin(M)+0.01608*Math.sin(2*Mp)+0.01039*Math.sin(2*F)+0.00739*E*Math.sin(Mp-M)-0.00514*E*Math.sin(Mp+M)+0.00208*E*E*Math.sin(2*M)-0.00111*Math.sin(Mp-2*F)-0.00057*Math.sin(Mp+2*F)+0.00056*E*Math.sin(2*Mp+M)-0.00042*Math.sin(3*Mp)+0.00042*E*Math.sin(M+2*F)-0.00017*Math.sin(O);
+  else jde+=-0.40614*Math.sin(Mp)+0.17302*E*Math.sin(M)+0.01614*Math.sin(2*Mp)+0.01043*Math.sin(2*F)+0.00734*E*Math.sin(Mp-M)-0.00515*E*Math.sin(Mp+M)+0.00209*E*E*Math.sin(2*M)-0.00111*Math.sin(Mp-2*F)-0.00057*Math.sin(Mp+2*F)+0.00056*E*Math.sin(2*Mp+M)-0.00042*Math.sin(3*Mp)+0.00042*E*Math.sin(M+2*F)-0.00017*Math.sin(O);
+  return jde-2440587.5-69/86400}
+const phasesIn=(y,ph)=>{const out=[];const k0=Math.floor((y-2000)*12.3685)-2;for(let i=0;i<16;i++)out.push(moon(k0+i+ph));return out};
+
+// Imlek via kalender Tionghoa
+let cfmt=null;try{cfmt=new Intl.DateTimeFormat("en-u-ca-chinese",{timeZone:"UTC",month:"numeric",day:"numeric"})}catch(e){}
+function chineseMD(n){const p=cfmt.formatToParts(new Date(n*864e5));return{m:p.find(x=>x.type==="month").value,d:+p.find(x=>x.type==="day").value}}
+
+// Libur resmi SKB 3 Menteri: [bulan(1-12), tanggal, nama, cuti?]
+const SKB={
+2026:[[1,1,"Tahun Baru 2026 Masehi"],[1,16,"Isra Mi'raj Nabi Muhammad SAW"],[2,16,"Cuti bersama Tahun Baru Imlek",1],[2,17,"Tahun Baru Imlek 2577 Kongzili"],
+[3,18,"Cuti bersama Hari Suci Nyepi",1],[3,19,"Hari Suci Nyepi (Tahun Baru Saka 1948)"],[3,20,"Cuti bersama Idul Fitri",1],[3,21,"Idul Fitri 1447 H"],[3,22,"Idul Fitri 1447 H"],
+[3,23,"Cuti bersama Idul Fitri",1],[3,24,"Cuti bersama Idul Fitri",1],[4,3,"Wafat Yesus Kristus"],[4,5,"Kebangkitan Yesus Kristus (Paskah)"],[5,1,"Hari Buruh Internasional"],
+[5,14,"Kenaikan Yesus Kristus"],[5,15,"Cuti bersama Kenaikan Yesus Kristus",1],[5,27,"Idul Adha 1447 H"],[5,28,"Cuti bersama Idul Adha",1],[5,31,"Hari Raya Waisak 2570 BE"],
+[6,1,"Hari Lahir Pancasila"],[6,16,"Tahun Baru Islam 1448 H"],[8,17,"Hari Kemerdekaan RI"],[8,25,"Maulid Nabi Muhammad SAW"],[12,24,"Cuti bersama Natal",1],[12,25,"Hari Raya Natal"]],
+2027:[[1,1,"Tahun Baru 2027 Masehi"],[1,5,"Isra Mi'raj Nabi Muhammad SAW"],[2,5,"Cuti bersama Tahun Baru Imlek",1],[2,6,"Tahun Baru Imlek 2578 Kongzili"],
+[3,8,"Hari Suci Nyepi (Tahun Baru Saka 1949)"],[3,9,"Cuti bersama Idul Fitri",1],[3,10,"Idul Fitri 1448 H"],[3,11,"Idul Fitri 1448 H"],[3,12,"Cuti bersama Idul Fitri",1],
+[3,15,"Cuti bersama Idul Fitri",1],[3,25,"Cuti bersama Wafat Yesus Kristus",1],[3,26,"Wafat Yesus Kristus"],[3,28,"Kebangkitan Yesus Kristus (Paskah)"],[5,1,"Hari Buruh Internasional"],
+[5,6,"Kenaikan Yesus Kristus"],[5,17,"Idul Adha 1448 H"],[5,18,"Cuti bersama Idul Adha",1],[5,19,"Cuti bersama Waisak",1],[5,20,"Hari Raya Waisak 2571 BE"],
+[6,1,"Hari Lahir Pancasila"],[6,6,"Tahun Baru Islam 1449 H"],[8,15,"Maulid Nabi Muhammad SAW"],[8,17,"Hari Kemerdekaan RI"],[12,24,"Cuti bersama Natal",1],
+[12,25,"Hari Raya Natal"],[12,26,"Isra Mi'raj Nabi Muhammad SAW"]]};
+
+function computeHolidays(y,adj){const L=[];const add=(n,name,est)=>L.push({n,name,cuti:false,est:!!est});
+  add(dn(y,0,1),`Tahun Baru ${y} Masehi`);add(dn(y,4,1),"Hari Buruh Internasional");add(dn(y,5,1),"Hari Lahir Pancasila");
+  add(dn(y,7,17),"Hari Kemerdekaan RI");add(dn(y,11,25),"Hari Raya Natal");
+  const e=easter(y);add(e-2,"Wafat Yesus Kristus");add(e,"Kebangkitan Yesus Kristus (Paskah)");add(e+39,"Kenaikan Yesus Kristus");
+  const a=dn(y,0,1),b=dn(y+1,0,1);
+  for(let n=a;n<b;n++){const h=hijri(n,adj);
+    if(h.m===6&&h.d===27)add(n,"Isra Mi'raj Nabi Muhammad SAW",1);
+    if(h.m===9&&h.d===1)add(n,`Idul Fitri ${h.y} H`,1);
+    if(h.m===9&&h.d===2)add(n,`Idul Fitri ${h.y} H`,1);
+    if(h.m===11&&h.d===10)add(n,`Idul Adha ${h.y} H`,1);
+    if(h.m===0&&h.d===1)add(n,`Tahun Baru Islam ${h.y} H`,1);
+    if(h.m===2&&h.d===12)add(n,"Maulid Nabi Muhammad SAW",1);
+  }
+  // Imlek: bulan baru (waktu Beijing) pertama mulai 21 Januari
+  for(const t of phasesIn(y,0)){const d=Math.floor(t+8/24);if(d>=dn(y,0,21)){add(d,`Tahun Baru Imlek ${y+551} Kongzili`,1);break}}
+  // Nyepi: bulan baru (WITA) pertama mulai 2 Maret
+  for(const t of phasesIn(y,0)){const d=Math.floor(t+8/24);if(d>=dn(y,2,2)){add(d,`Hari Suci Nyepi (Tahun Baru Saka ${y-78})`,1);break}}
+  // Waisak: purnama (WIB) terdekat dgn 15 bulan ke-4 Tionghoa
+  if(cfmt){let t4=null;for(let n=dn(y,3,1);n<dn(y,6,1);n++){const c=chineseMD(n);if(c.m==="4"&&c.d===15){t4=n;break}}
+    if(t4!==null){let best=null;for(const t of phasesIn(y,0.5)){const d=Math.floor(t+7/24);if(best===null||Math.abs(d-t4)<Math.abs(best-t4))best=d}
+      add(best,`Hari Raya Waisak ${y+544} BE`,1)}}
+  return L.sort((p,q)=>p.n-q.n)}
+const holCache=new Map();
+function holidays(y,adj){const key=y+"|"+(SKB[y]?0:adj);if(holCache.has(key))return holCache.get(key);
+  const L=SKB[y]?SKB[y].map(([m,d,name,c])=>({n:dn(y,m-1,d),name,cuti:!!c,est:false})):computeHolidays(y,adj);
+  const map=new Map();for(const h of L){if(!map.has(h.n))map.set(h.n,[]);map.get(h.n).push(h)}
+  const r={list:L,map,official:!!SKB[y]};holCache.set(key,r);return r}
+
+function info(n,adj){const g=fromDn(n),p=pasaran(n),h=hijri(n,adj),j=jawa(n);
+  return{n,g,p,h,j,hari:HARI[g.w],pas:PASARAN[p],neptu:NEP_H[g.w]+NEP_P[p]}}
+
+// Jadwal sholat, parameter Kemenag RI
+const D2R=Math.PI/180,sin=d=>Math.sin(d*D2R),cos=d=>Math.cos(d*D2R),tan=d=>Math.tan(d*D2R),
+ asin=x=>Math.asin(x)/D2R,acos=x=>Math.acos(Math.max(-1,Math.min(1,x)))/D2R,atan2=(y,x)=>Math.atan2(y,x)/D2R,acot=x=>Math.atan(1/x)/D2R,
+ fix=(a,b)=>((a%b)+b)%b;
+function sunPos(jd){const D=jd-2451545,g=fix(357.529+0.98560028*D,360),q=fix(280.459+0.98564736*D,360),L=fix(q+1.915*sin(g)+0.02*sin(2*g),360),
+ e=23.439-0.00000036*D,RA=fix(atan2(cos(e)*sin(L),cos(L))/15,24);return{dec:asin(sin(e)*sin(L)),eqt:q/15-RA}}
+function prayTimes(n,lat,lon,tz,elev){const jd0=n+2440587.5-lon/360;
+ const noon=t=>fix(12-sunPos(jd0+t/24).eqt,24);
+ const at=(ang,t,ccw)=>{const d=sunPos(jd0+t/24).dec,T=acos((-sin(ang)-sin(d)*sin(lat))/(cos(d)*cos(lat)))/15;return noon(t)+(ccw?-T:T)};
+ const asr=t=>{const d=sunPos(jd0+t/24).dec;return at(-acot(1+tan(Math.abs(lat-d))),t)};
+ const rs=0.8333+0.0347*Math.sqrt(elev||0);
+ let t={subuh:5,terbit:6,dhuha:7,dzuhur:12,ashar:15,maghrib:18,isya:19};
+ for(let i=0;i<2;i++)t={subuh:at(20,t.subuh,1),terbit:at(rs,t.terbit,1),dhuha:at(-4.5,t.dhuha,1),dzuhur:noon(t.dzuhur),ashar:asr(t.ashar),maghrib:at(rs,t.maghrib),isya:at(18,t.isya)};
+ const adj=tz-lon/15,r={};for(const k in t)r[k]=t[k]+adj;
+ const out={};
+ for(const k in r){const ih=(k==="dzuhur"?3:2)/60;let v=k==="terbit"?r[k]-ih:r[k]+ih;out[k]=k==="terbit"?Math.floor(v*60):Math.ceil(v*60)} // menit sejak 00:00
+ out.imsak=out.subuh-10;return out}
+
+if(typeof globalThis.__TEST__!=="undefined"){globalThis.__TEST__={prayTimes,computeHolidays,dn,fromDn,info,holidays,jawa,hijri,easter,HBULAN,JBULAN};}
+else{
+/* ===== tampilan ===== */
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const now=new Date(),TODAY=dn(now.getFullYear(),now.getMonth(),now.getDate());
+let Y=now.getFullYear(),M=now.getMonth(),SEL=TODAY,ADJ=parseInt(store.get("kal-adj")||"0",10)||0;
+$("adj").value=String(ADJ);
+$("mon").innerHTML=BULAN.map((b,i)=>`<option value="${i}">${b}</option>`).join("");
+const fmtH=h=>`${h.d} ${HBULAN[h.m]} ${h.y} H`,fmtJ=j=>`${j.d} ${JBULAN[j.m]} ${j.y} ${j.windu}`;
+const fmtG=g=>`${g.d} ${BULAN[g.m]} ${g.y}`;
+
+function renderToday(){const t=info(TODAY,ADJ);
+  $("today").innerHTML=`Hari ini, ${t.hari} ${t.pas}<br><b>${fmtG(t.g)}</b><br>${fmtH(t.h)}<br>${fmtJ(t.j)}`}
+
+function render(){
+  $("mon").value=M;$("yr").value=Y;
+  const hol=holidays(Y,ADJ),holP=holidays(M===0?Y-1:Y,ADJ),holN=holidays(M===11?Y+1:Y,ADJ);
+  const first=dn(Y,M,1),last=dn(Y,M+1,1)-1,start=first-fromDn(first).w,end=last+(6-fromDn(last).w);
+  const hf=hijri(first,ADJ),hl=hijri(last,ADJ),jf=jawa(first),jl=jawa(last);
+  const hT=hf.m===hl.m?`${HBULAN[hf.m]} ${hf.y} H`:`${HBULAN[hf.m]}${hf.y!==hl.y?" "+hf.y:""} – ${HBULAN[hl.m]} ${hl.y} H`;
+  const jT=jf.m===jl.m?`${JBULAN[jf.m]} ${jf.y} ${jf.windu}`:`${JBULAN[jf.m]}${jf.y!==jl.y?" "+jf.y+" "+jf.windu:""} – ${JBULAN[jl.m]} ${jl.y} ${jl.windu}`;
+  $("title").innerHTML=`<b>${BULAN[M]} ${Y}</b><span style="color:var(--hij)">${hT}</span><span style="color:var(--jw)">${jT}</span>`;
+  let html=HARI.map((h,i)=>`<div class="dn${i===0?" sun":""}">${h}</div>`).join("");
+  for(let n=start;n<=end;n++){const t=info(n,ADJ);const src=n<first?holP:n>last?holN:hol;const hs=src.map.get(n)||[];
+    const lib=hs.some(x=>!x.cuti),cuti=!lib&&hs.length>0;
+    const cls=["cell",(n<first||n>last)?"out":"",(t.g.w===0||lib)?"merah":"",lib?"libur":"",cuti?"cuti":"",n===TODAY?"now":"",n===SEL?"sel":""].filter(Boolean).join(" ");
+    const lbl=`${t.hari} ${t.pas}, ${fmtG(t.g)}${hs.length?", "+hs.map(x=>x.name).join(", "):""}`;
+    html+=`<button class="${cls}" data-n="${n}" aria-label="${lbl.replace(/"/g,"&quot;")}"><span class="r"><span class="g">${t.g.d}</span><span class="h">${t.h.d===1?`<small>${ABULAN[t.h.m]}</small> `:""}${ar(t.h.d)}</span></span><span class="r"><span class="j">${t.j.d}${t.j.d===1?` <small>${JBULAN[t.j.m]}</small>`:""}</span><span class="p">${t.pas}</span></span>${hs.length?`<span class="t">${hs.map(x=>x.name).join(" · ")}</span>`:""}</button>`}
+  $("grid").innerHTML=html;
+  renderDetail();
+  $("htitle").textContent=`Hari libur & cuti bersama ${Y}`;
+  $("hlist").innerHTML=hol.list.map(h=>{const g=fromDn(h.n);return`<li class="${h.cuti?"c":""}"><span class="d">${g.d} ${BULAN[g.m].slice(0,3)}</span><span>${h.name}<small>${HARI[g.w]} ${PASARAN[pasaran(h.n)]}${h.est?" · perkiraan":""}</small></span></li>`}).join("");
+  $("hnote").textContent=hol.official?`Sesuai SKB 3 Menteri tentang libur nasional dan cuti bersama ${Y}.`:
+    `Cuti bersama ${Y} belum ditetapkan. Tanggal bertanda “perkiraan” bisa bergeser 1 hari mengikuti keputusan pemerintah.`;
+}
+function renderDetail(){if(typeof renderSholat==="function")try{renderSholat()}catch(e){}
+const t=info(SEL,ADJ);const hs=(holidays(t.g.y,ADJ).map.get(SEL)||[]);
+  $("detail").innerHTML=`<h3>Detail tanggal</h3><div class="big">${t.hari} ${t.pas}</div><div class="three"><span>${fmtG(t.g)}</span><span style="color:var(--hij)">${fmtH(t.h)}</span><span style="color:var(--jw)">${fmtJ(t.j)}</span></div><dl><dt>Weton</dt><dd>${t.hari} ${t.pas}</dd>
+  <dt>Neptu</dt><dd>${t.neptu} (${NEP_H[t.g.w]} + ${NEP_P[t.p]})</dd>${hs.map(h=>`<dt>${h.cuti?"Cuti":"Libur"}</dt><dd style="color:var(--${h.cuti?"cuti":"red"})">${h.name}</dd>`).join("")}</dl>`}
+
+const go=(y,m)=>{if(m<0){m=11;y--}if(m>11){m=0;y++}Y=Math.min(2100,Math.max(1900,y));M=m;render()};
+$("prev").addEventListener("click",()=>go(Y,M-1));
+$("next").addEventListener("click",()=>go(Y,M+1));
+$("mon").addEventListener("change",e=>go(Y,+e.target.value));
+$("yr").addEventListener("change",e=>{const v=parseInt(e.target.value,10);if(v>=1900&&v<=2100)go(v,M);else e.target.value=Y});
+$("tod").addEventListener("click",()=>{SEL=TODAY;go(now.getFullYear(),now.getMonth())});
+$("adj").addEventListener("change",e=>{ADJ=+e.target.value;store.set("kal-adj",String(ADJ));renderToday();render()});
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".cell");if(!b)return;SEL=+b.dataset.n;const g=fromDn(SEL);
+  if(g.m!==M||g.y!==Y)go(g.y,g.m);else{document.querySelectorAll(".cell.sel").forEach(c=>c.classList.remove("sel"));b.classList.add("sel");renderDetail()}});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,select"))return;if(e.key==="ArrowLeft")go(Y,M-1);if(e.key==="ArrowRight")go(Y,M+1)});
+renderToday();render();
+
+/* ===== jadwal sholat & alarm ===== */
+const LOCS=[["Panti, Jember",-8.155,113.62,7,20],["Jember (kota)",-8.1724,113.7004,7,20],["Surabaya",-7.2575,112.7521,7,5],["Malang",-7.9666,112.6326,7,450],
+["Yogyakarta",-7.7956,110.3695,7,110],["Semarang",-6.9667,110.4167,7,5],["Bandung",-6.9175,107.6191,7,700],["Jakarta",-6.2088,106.8456,7,8],
+["Denpasar",-8.6705,115.2126,8,5],["Makassar",-5.1477,119.4327,8,5],["Banjarmasin",-3.3186,114.5944,8,5],["Medan",3.5952,98.6722,7,25],["Jayapura",-2.5337,140.7181,9,10],["Atur sendiri",null,null,7,0]];
+const PN=[["imsak","Imsak"],["subuh","Subuh"],["terbit","Terbit"],["dhuha","Dhuha"],["dzuhur","Dzuhur"],["ashar","Ashar"],["maghrib","Maghrib"],["isya","Isya"]];
+const WAJIB=["subuh","dzuhur","ashar","maghrib","isya"];
+const APP=!!(window.Android&&typeof window.Android.state==="function");
+const toApp=()=>{if(APP)try{window.Android.setLocation(LOC[0],LOC[1],LOC[2],LOC[3],LOC[4]||0)}catch(e){}};
+let LOC=(()=>{try{const v=JSON.parse(store.get("kal-loc"));if(v&&isFinite(v[1]))return v}catch(e){}return LOCS[0]})();
+$("loc").innerHTML=LOCS.map((l,i)=>`<option value="${i}">${l[0]}</option>`).join("");
+const li=LOCS.findIndex(l=>l[0]===LOC[0]);$("loc").value=String(li<0?LOCS.length-1:li);
+const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const nameOf=(k,n)=>k==="dzuhur"&&fromDn(n).w===5?"Jumat":PN.find(x=>x[0]===k)[1];
+const tNow=()=>{const m=Date.now()/60000+LOC[3]*60;return{n:Math.floor(m/1440),min:Math.floor(m%1440)}};
+const ptCache=new Map();const PT=n=>{const k=n+"|"+LOC.join();if(!ptCache.has(k))ptCache.set(k,prayTimes(n,LOC[1],LOC[2],LOC[3],LOC[4]));return ptCache.get(k)};
+function nextPrayer(){const t=tNow();for(let d=0;d<2;d++){const p=PT(t.n+d);for(const k of WAJIB){const m=p[k]+d*1440;if(m>t.min)return{k,n:t.n+d,at:p[k],left:m-t.min}}}}
+function renderSholat(){const t=tNow(),p=PT(SEL),nx=nextPrayer();
+  const zone=["WIB","WITA","WIT"][LOC[3]-7]||"";
+  $("shTitle").textContent=`Jadwal sholat ${LOC[0]} · ${fromDn(SEL).d} ${BULAN[fromDn(SEL).m]}`;
+  $("shTimes").innerHTML=PN.map(([k,l])=>`<div class="${SEL===nx.n&&k===nx.k?"on":""}"><small>${nameOf(k,SEL)}</small><b>${hm(p[k])}</b></div>`).join("");
+  $("shNext").textContent=`${nameOf(nx.k,nx.n)} ${hm(nx.at)} ${zone}, ${nx.left>=60?Math.floor(nx.left/60)+" jam ":""}${nx.left%60} menit lagi`}
+$("loc").addEventListener("change",e=>{const l=LOCS[+e.target.value];$("custom").hidden=l[1]!==null;if(l[1]!==null){LOC=l;store.set("kal-loc",JSON.stringify(LOC));toApp();renderSholat()}});
+$("saveLoc").addEventListener("click",()=>{const la=parseFloat($("lat").value),lo=parseFloat($("lon").value);if(!(Math.abs(la)<=90&&Math.abs(lo)<=180)){$("astat").textContent="Isi lintang dan bujur dengan benar, misalnya -8.155 dan 113.62.";return}
+  LOC=["Lokasi sendiri",la,lo,+$("tz").value,0];store.set("kal-loc",JSON.stringify(LOC));toApp();renderSholat()});
+if(LOC[0]==="Lokasi sendiri"){$("custom").hidden=false;$("lat").value=LOC[1];$("lon").value=LOC[2];$("tz").value=String(LOC[3])}
+
+// suara adzan: file dari pengguna (disimpan di IndexedDB), cadangan bunyi lonceng
+const audio=$("adzan");let actx=null,chime=null,armed=false,ringing=false;const fired=new Set();
+const idb=(mode,fn)=>new Promise((ok,no)=>{try{const r=indexedDB.open("kal-adzan",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");
+  r.onsuccess=()=>{try{const tx=r.result.transaction("f",mode);const q=fn(tx.objectStore("f"));tx.oncomplete=()=>ok(q&&q.result);tx.onerror=()=>no(tx.error)}catch(e){no(e)}};r.onerror=()=>no(r.error)}catch(e){no(e)}});
+let hasFile=false;
+idb("readonly",st=>st.get("adzan")).then(b=>{if(b){audio.src=URL.createObjectURL(b);hasFile=true}astatus()}).catch(()=>astatus());
+function astatus(){$("astat").textContent=(hasFile?"Suara adzan sudah dipilih. ":"Belum ada file adzan, alarm memakai bunyi lonceng. Pilih file MP3 adzan dari HP agar yang berbunyi suara adzan. ")+
+  (armed?"Alarm aktif untuk Subuh, Dzuhur, Ashar, Maghrib dan Isya.":store.get("kal-alarm")==="1"?"Ketuk “Aktifkan alarm adzan” lagi setiap kali membuka halaman ini.":"Alarm belum aktif.")}
+$("afile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;audio.src=URL.createObjectURL(f);hasFile=true;astatus();idb("readwrite",st=>st.put(f,"adzan")).catch(()=>{$("astat").textContent+=" (File tidak bisa disimpan di browser ini, pilih ulang setiap membuka halaman.)"})});
+function playChime(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();let i=0;
+  const tone=()=>{if(!ringing||i++>11)return;[523,659,784].forEach((f,j)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);
+    const t0=actx.currentTime+j*0.35;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.4,t0+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t0+1.2);o.start(t0);o.stop(t0+1.3)});chime=setTimeout(tone,2200)};tone()}catch(e){}}
+function ring(label){ringing=true;$("ringName").textContent=label;$("ring").classList.add("show");
+  if(hasFile){audio.currentTime=0;audio.play().catch(playChime)}else playChime()}
+function stopRing(){ringing=false;$("ring").classList.remove("show");audio.pause();clearTimeout(chime)}
+$("stop").addEventListener("click",stopRing);
+audio.addEventListener("ended",()=>{ringing=false;$("ring").classList.remove("show")});
+$("test").addEventListener("click",()=>ringing?stopRing():ring("Tes suara adzan"));
+let lock=null;
+$("alon").addEventListener("click",async()=>{armed=!armed;store.set("kal-alarm",armed?"1":"0");$("alon").classList.toggle("act",armed);
+  $("alon").textContent=armed?"Alarm adzan aktif (ketuk untuk mematikan)":"Aktifkan alarm adzan";
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+  if(armed&&hasFile){try{audio.muted=true;await audio.play();audio.pause();audio.currentTime=0}catch(e){}audio.muted=false}
+  if(armed){try{lock=await navigator.wakeLock.request("screen")}catch(e){}}else if(lock){lock.release().catch(()=>{});lock=null}
+  astatus()});
+if(APP){ // di dalam aplikasi Android: alarm dijalankan oleh aplikasi, tetap berbunyi saat HP terkunci
+  toApp();
+  const st=()=>{try{return JSON.parse(window.Android.state())}catch(e){return{}}};
+  const show=()=>{const v=st();armed=false;$("alon").classList.toggle("act",!!v.enabled);
+    $("alon").textContent=v.enabled?"Alarm adzan aktif (ketuk untuk mematikan)":"Aktifkan alarm adzan";
+    $("astat").textContent=(v.adzan?`Suara adzan: ${v.adzan}. `:"Belum ada file adzan, alarm memakai nada alarm HP. ")+(v.enabled&&v.next?`Alarm berikutnya: ${v.next}.`:"")};
+  window.onAndroidState=show;
+  const swap=(id,fn)=>{const o=$(id),n=o.cloneNode(true);o.replaceWith(n);n.addEventListener("click",fn);return n};
+  swap("alon",()=>{window.Android.setAlarm(!st().enabled);show()});
+  swap("test",()=>window.Android.test());
+  $("stop").addEventListener("click",()=>window.Android.stop());
+  const pick=document.createElement("button");pick.textContent="Pilih suara adzan";pick.addEventListener("click",()=>window.Android.pickAdzan());
+  $("afile").replaceWith(pick);
+  document.querySelectorAll(".sh .note")[1].textContent="Waktu dihitung dengan kriteria Kemenag: Subuh −20°, Isya −18°, Ashar bayangan 1×, ihtiyat 2 menit (Dzuhur 3 menit), Imsak 10 menit sebelum Subuh. Alarm berbunyi walaupun aplikasi ditutup dan HP terkunci.";
+  show();setInterval(show,60000);
+}
+let lastMin=-1;
+setInterval(()=>{const t=tNow();if(t.min===lastMin)return;lastMin=t.min;renderSholat();
+  if(!armed)return;const p=PT(t.n);for(const k of WAJIB){const key=t.n+k;if(p[k]===t.min&&!fired.has(key)){fired.add(key);ring(`${nameOf(k,t.n)} ${hm(p[k])}`)}}},1000);
+
+renderSholat();
+}
+}
+</script>
+</body>
+</html>
