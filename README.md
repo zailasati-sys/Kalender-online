@@ -2,6 +2,10 @@
 
 Aplikasi Android berisi kalender Masehi, Hijriyah, dan Jawa (pasaran, weton, neptu), tanggal merah dan cuti bersama, jadwal sholat (kriteria Kemenag), dan alarm adzan yang tetap berbunyi saat HP terkunci.
 
+## Unduh APK
+
+File APK terbaru: https://github.com/zailasati-sys/Kalender-online/releases/latest/download/KalenderDarussholah.apk
+
 ## Cara membuat file APK
 
 ### Pilihan 1: lewat GitHub (tanpa memasang apa pun)

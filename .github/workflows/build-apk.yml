@@ -2,6 +2,8 @@ name: Buat APK
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,7 +25,17 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk KalenderDarussholah.apk
       - uses: actions/upload-artifact@v4
         with:
           name: KalenderDarussholah-apk
           path: app/build/outputs/apk/release/*.apk
+      - name: Terbitkan APK
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Kalender Darussholah v1.0.${{ github.run_number }}
+          body: Unduh file KalenderDarussholah.apk di bawah ini lalu pasang di HP Android.
+          files: KalenderDarussholah.apk
+          make_latest: true
